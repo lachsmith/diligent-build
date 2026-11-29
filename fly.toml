@@ -1,0 +1,25 @@
+# Fly.io config. The app name is set when the app is created.
+app = "diligent-build"
+primary_region = "lhr"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DB_PATH = "/data/app.db"
+
+[mounts]
+  source = "app_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  # Kept at 1 so the link opens instantly for reviewers.
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

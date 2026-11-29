@@ -1,0 +1,17 @@
+{
+  "name": "diligent-build",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Starter for a live build. Blank app with a working database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
