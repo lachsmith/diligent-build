@@ -1,24 +1,24 @@
 const path = require('node:path');
 const express = require('express');
-const { openDb, recordCheck, countChecks } = require('./lib/db');
+const { openDb, listSeats, countPeople } = require('./lib/db');
+const { classifyRows, summarise } = require('./lib/summary');
 
 const PORT = process.env.PORT || 8080;
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'app.db');
+const SEED_COUNT = Number(process.env.SEED_COUNT) || 400;
 
-const db = openDb(DB_PATH);
+const db = openDb(DB_PATH, { seedCount: SEED_COUNT });
 const app = express();
 
 app.use(express.json({ limit: '100kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Setup check only: proves the database is writable and survives restarts.
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, checks: countChecks(db) });
+  res.json({ ok: true, people: countPeople(db) });
 });
 
-app.post('/api/health', (req, res) => {
-  recordCheck(db);
-  res.status(201).json({ ok: true, checks: countChecks(db) });
+app.get('/api/summary', (req, res) => {
+  res.json({ ok: true, ...summarise(classifyRows(listSeats(db))) });
 });
 
 app.use('/api', (req, res) => {
