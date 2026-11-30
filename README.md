@@ -19,7 +19,7 @@ Each seat is put in one group by a single rule, judged over the last 30 days:
 
 Unused and Left seats are saveable. Saveable seats held by senior or exec staff are marked Check first. Every seat shows its reason in plain English.
 
-The screen shows the yearly spend and the saveable amount, a breakdown for each tool, and a list of saveable seats with leavers first. Flagging a seat records the decision in the database. Nothing is removed and no one is contacted.
+The screen opens with four figures: yearly spend, the yearly saveable amount (with the Check first share split out), the adoption rate and the yearly amount flagged so far. Below is a table comparing the tools across every group, then the saveable seats grouped by reason: left the company, unused with no logins, unused but logging in, and Check first. Flagging a seat records the decision in the database, with undo. Nothing is removed and no one is contacted.
 
 Background and decisions are in `NOTES.md`. The signed-off spec is `SPEC.md`.
 

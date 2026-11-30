@@ -41,6 +41,7 @@ app.get('/api/seats', (req, res) => {
       toolName: s.toolName,
       bucket: s.bucket,
       checkFirst: s.checkFirst,
+      logins: s.logins_30d,
       reason: s.reason,
       yearlyCost: s.yearlyCost,
       flagged: s.flagged === 1,

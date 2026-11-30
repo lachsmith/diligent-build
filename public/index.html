@@ -9,36 +9,52 @@
 <body>
   <main>
     <header class="intro">
-      <p class="context">AI seats before renewal</p>
-      <h1 id="headline" aria-live="polite">Adding up your AI seats…</h1>
-      <p id="standfirst" class="standfirst"></p>
+      <h1>AI seats before renewal</h1>
+      <p class="basis">Based on the last 30 days of use. Logins don't count as use.</p>
+      <p id="loading" class="loading">Adding up your AI seats…</p>
+      <dl class="figures" id="figures" hidden></dl>
     </header>
 
-    <section class="tools" aria-labelledby="tools-heading" hidden>
+    <section id="tools" aria-labelledby="tools-heading" hidden>
       <h2 id="tools-heading">By tool</h2>
-      <p class="key">
-        <span class="k adopted">Adopted: 3 or 4 of the tool's 4 workflows</span>
-        <span class="k minimal">Minimal: 1 or 2</span>
-        <span class="k unused">Unused: none</span>
-        <span class="k left">Left the company</span>
-        <span class="k nodata">No data from the tool</span>
-      </p>
-      <div id="tool-list"></div>
+      <div class="table-wrap">
+        <table class="tool-table">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col" class="num">Yearly spend</th>
+              <th scope="col" class="num b adopted">Adopted</th>
+              <th scope="col" class="num b minimal">Minimal</th>
+              <th scope="col" class="num b unused">Unused</th>
+              <th scope="col" class="num b left">Left</th>
+              <th scope="col" class="num b no_data">No data</th>
+              <th scope="col" class="num">Adoption</th>
+              <th scope="col" class="num save-col">Saveable</th>
+            </tr>
+          </thead>
+          <tbody id="tool-rows"></tbody>
+        </table>
+      </div>
+      <p class="defs">Adopted: used 3 or 4 of the tool's 4 workflows. Minimal: 1 or 2. Unused: none. Adoption counts only seats with usage data. Saveable means unused or left. Money is yearly.</p>
     </section>
 
-    <section class="seats" aria-labelledby="seats-heading" hidden>
-      <h2 id="seats-heading">Seats you could save</h2>
-      <p class="hint">People who have left come first, then seats with no use and no logins.</p>
-      <div class="filters" role="group" aria-label="Show seats for" id="filters"></div>
-      <ol id="seat-list" class="seat-list"></ol>
-      <p id="seat-empty" class="empty" hidden>No saveable seats in this tool.</p>
-      <button type="button" id="more" class="more" hidden>Show more seats</button>
+    <section id="seats" aria-labelledby="seats-heading" hidden>
+      <div class="seats-head">
+        <h2 id="seats-heading">Seats you could save</h2>
+        <div class="filters" role="group" aria-label="Show seats for" id="filters"></div>
+      </div>
+      <div id="groups"></div>
+      <p id="seat-empty" class="empty" hidden></p>
     </section>
 
-    <p id="error" class="error" role="alert" hidden></p>
+    <div id="error" class="error" role="alert" hidden>
+      <p><strong>We couldn't load the seat data.</strong></p>
+      <p>Refresh the page to try again. If it keeps happening, the app may be restarting, so wait a minute.</p>
+    </div>
   </main>
+
   <div class="tally" id="tally" hidden>
-    <p aria-live="polite"><span id="tally-text">Flagged to reduce: 0 seats, $0 a year</span></p>
+    <p><span id="tally-text" aria-live="polite"></span></p>
     <p class="tally-note">Flagging records the decision for renewal. Nothing is removed and no one is contacted.</p>
   </div>
   <script src="/app.js"></script>
