@@ -21,7 +21,7 @@ Unused and Left seats are saveable. Saveable seats held by senior or exec staff 
 
 The screen opens with four figures: yearly spend, the yearly saveable amount (with the Check first share split out), the adoption rate and the yearly amount flagged so far. Below is a table comparing the tools across every group, then the saveable seats grouped by reason: left the company, unused with no logins, unused but logging in, and Check first. Flagging a seat records the decision in the database, with undo. Nothing is removed and no one is contacted.
 
-Background and decisions are in `NOTES.md`. The signed-off spec is `SPEC.md`.
+Background and decisions are in `NOTES.md`. The signed-off spec is `SPEC.md`. Every prompt used to build it, with Claude's replies, is in [`prompts.md`](prompts.md).
 
 ## 02 / Live URL
 

@@ -1,7 +1,7 @@
 # Discovery notes
 
 > **TL;DR**
-> Maya pulls AI tool usage from three vendor reports and still can't tell whether the company is getting value from its licences. Renewals are coming and the board has to decide between cutting seats and pushing adoption. We'll build one screen that shows spend per tool, splits licences into adopted, minimal and unused by real use (not logins), and lets her flag seats to reduce with a running yearly saving. Senior and exec seats are flagged for a check before any removal.
+> Maya pulls AI tool usage from three vendor reports and still can't tell whether the company is getting value from its licences. Renewals are coming and the board has to decide between cutting seats and pushing adoption. We built one screen, live at https://diligent-build.fly.dev on seeded data. It shows spend per tool, splits seats into adopted, minimal and unused by real use over the last 30 days (not logins), and lets her flag seats to reduce with a running yearly saving. Senior and exec seats are marked Check first before any removal.
 
 ---
 
