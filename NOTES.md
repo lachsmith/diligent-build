@@ -90,4 +90,19 @@ Answer: use the default.
 
 ## 05 / Product note
 
-*Written at wrap-up.*
+**The core rule and why.** A seat is adopted if the person used at least 3 of the tool's 4 workflows in the last 30 days, minimal at 1 or 2, unused at none. Leavers' seats are saveable whatever the usage. Logins never count, because discovery was clear that a login isn't use. A tool that sends no data shows "No data" and is never saveable, because a gap in a vendor export isn't proof nobody uses the tool. Senior and exec seats that would be saveable are marked Check first, because those are the costly ones to get wrong.
+
+**What we built.** One screen on seeded data for 400 staff and three tools. It shows yearly spend, the yearly saveable amount, a breakdown for each tool with adoption rates, and the saveable seats with leavers first and a reason on each. One action: flag a seat to reduce at renewal, with undo and a running yearly total. Flags are saved and survive a refresh. Nothing is removed or sent.
+
+**What we left out.** Real vendor and HR data, removing or reassigning seats, contacting anyone, sign-in, charts and bulk flagging. The design review suggested five changes (a strip of headline figures, a table comparing the tools, grouping seats by reason, a flag column and tighter type). Only the flag column is built.
+
+**How we'd know it helped.** Under 10% of flagged seats are reinstated or questioned within 90 days of removal. Separately, the real data tests Maya's hypothesis that about a third of seats are saveable. The seeded figure (208 of 614) says nothing about that.
+
+**What's next.** Load real vendor exports and the HR list. Confirm the 4 workflows for each tool and the contract prices. Then build the design review changes, starting with splitting "saveable now" from Check first seats.
+
+**Known gaps.**
+- The headline saveable amount includes the 27 Check first seats, so it overstates what can be cut now.
+- The workflows and prices are assumptions.
+- Every viewer of the live link shares the same flags.
+- A redeploy that changes the schema version wipes all flags.
+- There is no record of who flagged what.

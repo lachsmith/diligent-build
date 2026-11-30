@@ -93,11 +93,49 @@
       el('span', { class: 'tag', text: seat.toolName }),
       seat.checkFirst ? el('span', { class: 'tag check', text: 'Check first' }) : null
     );
-    return el('li', { class: 'seat' },
+    const button = el('button', {
+      type: 'button',
+      class: 'flag',
+      'aria-pressed': String(seat.flagged),
+      'aria-label': `${seat.flagged ? 'Unflag' : 'Flag'} ${seat.name}'s ${seat.toolName} seat`,
+      text: seat.flagged ? 'Flagged' : 'Flag',
+    });
+    const row = el('li', { class: 'seat' + (seat.flagged ? ' is-flagged' : '') },
       el('div', { class: 'who' }, el('strong', { text: seat.name }), el('span', { text: `${seat.title}, ${seat.team}` })),
       el('div', { class: 'detail' }, tags, el('p', { class: 'why', text: seat.reason })),
-      el('div', { class: 'cost' }, money(seat.yearlyCost), el('small', { text: 'a year' }))
+      el('div', { class: 'cost' }, money(seat.yearlyCost), el('small', { text: 'a year' })),
+      button
     );
+    button.addEventListener('click', () => toggleFlag(seat, row));
+    return row;
+  }
+
+  function renderTally(seatsFlagged, yearly) {
+    $('tally-text').textContent = `Flagged to reduce: ${plural(seatsFlagged, 'seat', 'seats')}, ${money(yearly)} a year`;
+    $('tally').hidden = false;
+  }
+
+  async function toggleFlag(seat, row) {
+    const button = row.querySelector('.flag');
+    row.querySelector('.row-error')?.remove();
+    button.disabled = true;
+    try {
+      const res = await fetch(`/api/seats/${seat.id}/flag`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ flagged: !seat.flagged }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) throw new Error(body.message || "That didn't save. Try again.");
+      seat.flagged = body.flagged;
+      renderTally(body.flaggedSeats, body.flaggedYearly);
+      const fresh = seatRow(seat);
+      row.replaceWith(fresh);
+      fresh.querySelector('.flag').focus();
+    } catch (err) {
+      button.disabled = false;
+      row.append(el('p', { class: 'row-error', role: 'alert', text: err.message === 'Failed to fetch' ? "That didn't save. Check your connection and try again." : err.message }));
+    }
   }
 
   function renderSeats() {
@@ -120,6 +158,7 @@
       renderTools(summary);
       renderFilters(summary);
       renderSeats();
+      renderTally(summary.flaggedSeats, summary.flaggedYearly);
       document.querySelectorAll('section').forEach((n) => (n.hidden = false));
     })
     .catch(() => {

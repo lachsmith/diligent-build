@@ -167,3 +167,39 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
   .seat { grid-template-columns: 1fr auto; }
   .seat .detail { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* Flag action */
+.seat { grid-template-columns: minmax(11rem, 1fr) 2fr auto auto; align-items: start; }
+.seat.is-flagged { background: var(--save-tint); }
+.flag {
+  min-height: 44px;
+  min-width: 6.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--save);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--save);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flag[aria-pressed="true"] { background: var(--save); color: #fff; }
+.flag:disabled { opacity: 0.6; cursor: progress; }
+.row-error { grid-column: 1 / -1; margin: 0; color: var(--save); font-size: 0.9rem; }
+
+.tally {
+  position: sticky;
+  bottom: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom));
+}
+.tally p { max-width: 62rem; margin: 0 auto; }
+.tally #tally-text { font-weight: 600; }
+.tally .tally-note { font-size: 0.82rem; color: #c9d2d9; margin-top: 0.15rem; }
+
+@media (max-width: 760px) {
+  .seat { grid-template-columns: 1fr auto; }
+  .seat .flag { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+}

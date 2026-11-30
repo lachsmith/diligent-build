@@ -69,3 +69,19 @@ test('totals add up: buckets sum to seats, and money is seats times yearly price
   assert.strictEqual(s.seats, listSeats(db).length);
   db.close();
 });
+
+test('a flag survives reopening the database, and unflagging clears it', () => {
+  const { setFlag, getSeat } = require('../lib/db');
+  const file = tmpDb();
+  const first = openDb(file, { seedCount: 30 });
+  setFlag(first, 1, true);
+  first.close();
+
+  const second = openDb(file, { seedCount: 30 });
+  assert.strictEqual(getSeat(second, 1).flagged, 1);
+  assert.ok(getSeat(second, 1).flagged_at);
+  setFlag(second, 1, false);
+  assert.strictEqual(getSeat(second, 1).flagged, 0);
+  assert.strictEqual(getSeat(second, 1).flagged_at, null);
+  second.close();
+});

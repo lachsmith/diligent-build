@@ -1,6 +1,6 @@
 const path = require('node:path');
 const express = require('express');
-const { openDb, listSeats, countPeople } = require('./lib/db');
+const { openDb, listSeats, getSeat, setFlag, countPeople } = require('./lib/db');
 const { classifyRows, summarise } = require('./lib/summary');
 const { TOOLS_BY_ID } = require('./lib/tools');
 
@@ -46,6 +46,24 @@ app.get('/api/seats', (req, res) => {
       flagged: s.flagged === 1,
     }));
   res.json({ ok: true, seats });
+});
+
+// Flag or unflag one saveable seat. Body: { flagged: true | false }
+app.post('/api/seats/:id/flag', (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) return res.status(400).json({ ok: false, message: "That seat number isn't valid." });
+  if (typeof req.body?.flagged !== 'boolean') return res.status(400).json({ ok: false, message: 'Say whether to flag the seat or not.' });
+
+  const row = getSeat(db, id);
+  if (!row) return res.status(404).json({ ok: false, message: "We couldn't find that seat. Refresh and try again." });
+  const [seat] = classifyRows([row]);
+  if (req.body.flagged && !seat.saveable) {
+    return res.status(409).json({ ok: false, message: 'Only seats with no real use, or held by people who have left, can be flagged.' });
+  }
+
+  setFlag(db, id, req.body.flagged);
+  const s = summarise(classifyRows(listSeats(db)));
+  res.json({ ok: true, id, flagged: req.body.flagged, flaggedSeats: s.flaggedSeats, flaggedYearly: s.flaggedYearly });
 });
 
 app.use('/api', (req, res) => {
