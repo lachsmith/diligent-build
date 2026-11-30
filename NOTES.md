@@ -69,6 +69,12 @@ Answer: use the default.
 | "Used" means real use per tool (prompts sent, suggestions accepted, meetings summarised), not logins. | Discovery default; Maya confirmed logins aren't use. | Review per-tool signals with Maya. |
 | Seats are cut only at renewal and can be reassigned any time. | Discovery default, accepted. | Check vendor contract terms. |
 | Data comes from vendor admin exports and an HR staff list, seeded for now. | Discovery default, accepted. | Get a real export from each vendor. |
+| Usage is judged over the last 90 days. | No window was given, so we use the default. | Ask Maya if renewal timing suggests another window. |
+| Minimal means 1 or 2 of a tool's 4 workflows; unused means none, or the person has left. | Follows from adopted being 3 of 4. | Confirm with Maya. |
+| The 4 workflows per tool are: M365 Copilot (Copilot Chat, Word drafting, Outlook summaries, Teams recaps); GitHub Copilot (completions accepted, Copilot Chat, PR summaries, code review); meeting summariser (meetings recorded, summaries shared, action items created, ask across meetings). | Common features in each tool's admin reports. Not confirmed. | Check against each vendor's admin export. |
+| Seat prices are list prices per month: M365 Copilot $30, GitHub Copilot Business $19, meeting summariser $20. | Typical public pricing. | Replace with contract prices. |
+| A tool or person with no usage data shows as "No data" and is never counted as saveable. | Some tools don't report usage; a gap in data is not proof of non-use. | Confirm with Maya. |
+| Friction is measured as the share of flagged seats reinstated or questioned within 90 days of removal. | Maya confirmed the reinstatement measure; 90 days matches the usage window. | Track reinstatements after renewal. |
 
 ---
 
@@ -77,6 +83,9 @@ Answer: use the default.
 - Senior and exec seats are flagged for a check, never removed straight away.
 - The main action flags licences for reduction. It does not remove them.
 - The screen serves both decisions (save or drive adoption). We don't pick one for the board.
+- Adopted means a person uses at least 3 of a tool's 4 workflows. This is judged per tool.
+- Success: under 10% of flagged seats are reinstated or questioned. The "about a third saveable" figure is Maya's hypothesis, which the screen tests, not a target.
+- Scale: 400 staff across three tools: Microsoft 365 Copilot, GitHub Copilot and a meeting summariser. Seed data should be realistic and messy.
 
 ---
 
