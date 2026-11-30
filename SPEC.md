@@ -17,7 +17,7 @@ When renewals are coming, Maya wants to see who really uses each AI tool, so the
 
 ## 03 / What "used" means
 
-Each tool has 4 workflows. Usage is judged per person, per tool, over the last 90 days. Logins and sessions never count.
+Each tool has 4 workflows. Usage is judged per person, per tool, over the last 30 days. Logins and sessions never count.
 
 | Tool | Monthly price per seat | Workflows |
 | --- | --- | --- |
@@ -31,9 +31,9 @@ A function `classifySeat(person, tool, usage)` returns one bucket and a plain re
 
 1. **Left:** the person has left, per the HR list. Saveable.
 2. **No data:** the tool reported nothing for this person. Not saveable.
-3. **Adopted:** used 3 or 4 workflows in 90 days.
-4. **Minimal:** used 1 or 2 workflows.
-5. **Unused:** used 0 workflows. Saveable.
+3. **Adopted:** used 3 or 4 workflows in the last 30 days.
+4. **Minimal:** used 1 or 2 workflows in the last 30 days.
+5. **Unused:** used 0 workflows in the last 30 days. Saveable.
 
 If the person is senior or exec, any saveable seat is marked **Check first**. The reason always names the workflows used, and says when it rests on a single signal.
 
@@ -76,4 +76,4 @@ Real vendor or HR integrations, actually removing seats, emailing anyone, sign-i
 
 - Are the 4 workflows per tool right? These are assumed until checked against real admin exports.
 - Contract prices, which will replace list prices.
-- Is 90 days the right window, given renewal dates?
+- Is 90 days after removal the right window for measuring friction?
